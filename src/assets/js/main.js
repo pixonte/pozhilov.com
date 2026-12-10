@@ -8,34 +8,39 @@ function scrollTo(elem) {
   }, 500);
 }
 
+// Time-of-day background for the hero
 function setDayTimes() {
-  let now = new Date(),
-      hours = now.getHours(),
-      bodyClass = '',
-      greetingString = 'Hello!';
+  let hours = new Date().getHours(),
+      bodyClass = '';
 
   if (hours > 20 || hours < 4) {
     bodyClass = 'night';
-    greetingString = 'Good night,';
   } else if (hours > 16) {
     bodyClass = 'evening';
-    greetingString = 'Good evening,';
   } else if (hours > 11) {
     bodyClass = 'noon';
-    greetingString = 'Good afternoon,';
   } else if (hours > 3 ) {
     bodyClass = 'morning';
-    greetingString = 'Good morning,';
   }
 
-  $('#js-greeting').text(greetingString);
   $('body').addClass(bodyClass);
 }
+
+// Yandex Metrika goals: any link with data-goal="<goal id>" (click_email, click_calendar).
+// Goals are created in the Metrika UI as "JavaScript event" with the same ids.
+var METRIKA_ID = 46987566;
+document.addEventListener('click', function (e) {
+  var link = e.target.closest ? e.target.closest('[data-goal]') : null;
+  if (!link || typeof window.ym !== 'function') return;
+  var params = link.getAttribute('data-goal-place') ? { place: link.getAttribute('data-goal-place') } : undefined;
+  window.ym(METRIKA_ID, 'reachGoal', link.getAttribute('data-goal'), params);
+});
 
 // Site INIT
 window.init = function() {
   $('body').addClass('loaded');
   setDayTimes();
+  $('#js-year').text(new Date().getFullYear());
 
   // Hero dimensions
   $('.main').css('paddingTop', window.innerHeight);
@@ -45,7 +50,7 @@ window.init = function() {
   const $main = $('.main');
   const $nav = $('#nav');
   const $heroContent = $('#hero-content');
-  const $heroGreeting = $('#js-greeting');
+  const $heroCaption = $('#hero-caption');
   const $heroIntro = $('#hero-intro');
   const heroHeight = $('#hero').height();
 
@@ -75,7 +80,7 @@ window.init = function() {
     // hero effects
     let offset = (heroHeight - window.scrollY) / heroHeight;
     $heroContent.css('transform', 'scale(' + (1-(1-offset)/3) + ')' + ' translate(' + (1-offset) * 30 + 'px, -' + (1-offset) * 170 + 'px)');
-    $heroGreeting.css('filter', 'blur(' + ((1-offset)*30) + 'px)');
+    $heroCaption.css('filter', 'blur(' + ((1-offset)*18) + 'px)');
     $heroContent.css('opacity', .1 + offset * offset * offset);
     $heroIntro.css('filter', 'blur(' + ((1-offset)*18) + 'px)');
     $heroIntro.css('transform', 'translate(0, -' + (1-offset) * 70 + 'px)');
@@ -103,7 +108,7 @@ window.init = function() {
   // Load webfonts
   WebFont.load({
     google: {
-      families: ['Sacramento:display=swap', 'Montserrat:n3&display=swap', 'Open Sans:n3,n4,n6&display=swap']
+      families: ['Montserrat:n3,n5&display=swap', 'Open Sans:n3,n4,n6&display=swap']
     }
   });
 

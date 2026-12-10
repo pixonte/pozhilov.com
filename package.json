@@ -1,18 +1,18 @@
 {
   "name": "pozhilov.com",
   "version": "1.1.0",
-  "description": "Front End Developer Portfolio website https://pozhilov.com",
+  "description": "Portfolio of Sergey Pozhilov, senior full-stack developer for agencies and studios (React, Next.js, TypeScript, Node, Laravel). https://pozhilov.com",
   "scripts": {
     "dev": "parcel src/index.pug",
-    "build": "parcel build src/index.pug"
+    "build": "parcel build src/index.pug && node -e \"require('fs').cpSync('static', 'dist', { recursive: true })\""
   },
   "repository": {
     "type": "git",
-    "url": "git@github.com:pozh/pozhilov.com.git"
+    "url": "git@github.com:pixonte/pozhilov.com.git"
   },
   "keywords": [
     "portfolio",
-    "frontend",
+    "full-stack",
     "developer"
   ],
   "author": "Sergey Pozhilov",
@@ -24,9 +24,9 @@
     "Opera 12.1"
   ],
   "bugs": {
-    "url": "https://github.com/pozh/pozhilov.com/issues"
+    "url": "https://github.com/pixonte/pozhilov.com/issues"
   },
-  "homepage": "https://github.com/pozh/pozhilov.com#readme",
+  "homepage": "https://github.com/pixonte/pozhilov.com#readme",
   "devDependencies": {
     "@parcel/transformer-pug": "^2.10.0",
     "@parcel/transformer-sass": "2.10.0",

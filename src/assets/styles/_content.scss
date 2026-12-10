@@ -31,10 +31,24 @@ img { max-width: 100%; }
 
   &__wrapper { text-align: center; position: relative; }
 
+  &__name {
+    font-family: "Open sans", Arial;
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: theme-color("primary");
+    margin: 0 auto 1rem auto;
+  }
+
   &__caption {
-    opacity: .9;
-    font-size: calc(1.2em + 12vw);
-    font-family: Sacramento;
+    font-family: 'Montserrat', 'Open sans', Arial;
+    font-weight: 500;
+    font-size: calc(1.6rem + 2.4vw);
+    line-height: 1.15;
+    width: 90%;
+    max-width: 960px;
+    margin: 0 auto;
 
     .evening &,
     .night & { color: $white; }
@@ -42,30 +56,23 @@ img { max-width: 100%; }
 
   &__intro {
     font-family: "Open sans", Arial;
-    font-size: calc(.9rem + .4vw);
-    margin: 1em auto 0 auto;
-    line-height: 1.4em;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    font-size: calc(1rem + .35vw);
+    margin: 1.2em auto 0 auto;
+    line-height: 1.5;
     text-align: center;
     width: 86%;
-    font-weight: 600;
-    @include media-breakpoint-up(sm) { width: 60%; }
-    @include media-breakpoint-up(lg) { width: 40%; }
-
-    small {
-      font-weight: inherit;
-    }
+    max-width: 680px;
+    font-weight: 400;
+    color: $gray-700;
 
     .evening &,
-    .night & { color: $white;  }
+    .night & { color: rgba($white, .9);  }
   }
 
-  p {
-    max-width: 70%;
-    margin-top:1em;
-    text-align: center;
+  &__actions {
+    margin-top: 2rem;
   }
+
 
   &__scroll {
     position: absolute;
@@ -150,6 +157,9 @@ img { max-width: 100%; }
   z-index: 1000;
   background: transparent;
   position: relative;
+  // The transparent top padding lies over the fixed hero: let clicks through to the hero button
+  pointer-events: none;
+  > * { pointer-events: auto; }
 }
 
 .section {
@@ -290,13 +300,114 @@ img { max-width: 100%; }
   }
 }
 
+.skillset {
+  &__row {
+    display: flex;
+    align-items: baseline;
+    padding: 1.2rem 0;
+    border-top: 1px solid rgba($white, .12);
+    &:first-child { border-top: 0; }
+
+    @include media-breakpoint-down(sm) {
+      display: block;
+      text-align: center;
+    }
+  }
+
+  &__label {
+    flex: 0 0 13rem;
+    margin: 0;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: $gray-400;
+    @include media-breakpoint-down(sm) { margin-bottom: .8rem; }
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 1rem;
+
+    li {
+      display: inline-block;
+      margin: 0 .4rem .5rem 0;
+      padding: .3rem .9rem;
+      border: 1px solid rgba($white, .3);
+      border-radius: 2rem;
+    }
+
+    &_core li {
+      font-size: 1.15rem;
+      border-color: theme-color("primary");
+      color: $white;
+    }
+  }
+
+  &__how {
+    margin: 0;
+    font-size: 1rem;
+    color: $gray-300;
+  }
+}
+
 // SECTION: WORKS
 .works {
-  background: $white;
+  background: $gray-100;
   @include angle(before, true);
 
   &__list {
-    margin: $spacer*5 0 0 0;
+    margin: $spacer*3 0 0 0;
+  }
+}
+
+// Case card: task -> what I did -> stack -> result -> year
+.case {
+  height: 100%;
+  background: $white;
+  border-radius: 5px;
+  padding: 1.8rem 1.6rem;
+  box-shadow: 0 3px 12px rgba(0,0,0,.05);
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid theme-color("primary");
+    padding-bottom: .6rem;
+    margin-bottom: 1.2rem;
+  }
+
+  &__title {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+
+  &__year {
+    font-size: .85rem;
+    color: $gray-500;
+    white-space: nowrap;
+    margin-left: 1rem;
+  }
+
+  &__body {
+    margin: 0;
+    font-size: .95rem;
+
+    dt {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: $gray-500;
+    }
+
+    dd {
+      margin: .2rem 0 1rem 0;
+      &:last-child { margin-bottom: 0; }
+    }
   }
 }
 
