@@ -19,7 +19,7 @@ const types = {
   '.pdf': 'application/pdf',
 };
 
-const tailwind = spawn('tailwindcss -i src/css/input.css -o src/css/site.css --watch', { stdio: 'inherit', shell: true });
+const tailwind = spawn('tailwindcss -i src/css/input.css -o src/css/site.css --watch=always', { stdio: 'inherit', shell: true });
 tailwind.on('exit', (code) => process.exit(code ?? 0));
 
 createServer(async (req, res) => {
@@ -35,6 +35,8 @@ createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(body);
   } catch {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
+    // Like Cloudflare Pages: unknown paths get 404.html with status 404
+    const page = await readFile(join(root, '404.html')).catch(() => 'Not found');
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }).end(page);
   }
 }).listen(port, 'localhost', () => console.log(`Dev server: http://localhost:${port}`));

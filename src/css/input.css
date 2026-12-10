@@ -117,6 +117,20 @@
     &:hover, &:focus { color: #fff; background-color: #ff4321; border-color: #ff3814; }
     &:focus { outline: 0; box-shadow: 0 0 0 .2rem rgba(255, 122, 99, .5); }
   }
+  /* Secondary button: outline in the current text color (dark on light, white on dark) */
+  .btn-ghost {
+    color: var(--color-gray-900);
+    background-color: transparent;
+    border-color: currentColor;
+    cursor: pointer;
+    .section_dark &, .evening .hero &, .night .hero & { color: #fff; }
+    &:hover, &:focus, .section_dark &:hover, .evening .hero &:hover, .night .hero &:hover {
+      color: #fff;
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+    &:focus { outline: 0; box-shadow: 0 0 0 .2rem rgba(255, 122, 99, .5); }
+  }
 
   /* Navigation */
   .nav {
