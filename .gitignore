@@ -4,5 +4,3 @@ node_modules
 *.log
 dist
 .env
-# Tailwind output in dev (yarn dev)
-src/css/site.css

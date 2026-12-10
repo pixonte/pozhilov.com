@@ -1,4 +1,4 @@
-/* Tailwind source. Compiled to css/site.css by `yarn dev` / `yarn build` (see scripts/). */
+/* Site styles: Tailwind v4, compiled by Vite (@tailwindcss/vite). */
 @import "tailwindcss" source("../");
 
 @theme {
