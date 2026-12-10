@@ -1,7 +1,0 @@
-// Stickybits, only for medium to large screens
-.sticky {
-    @include media-breakpoint-up(md) {
-      position: sticky !important;
-      top: 0;
-    }
-}
