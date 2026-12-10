@@ -1,42 +1,33 @@
 {
   "name": "pozhilov.com",
-  "version": "1.1.0",
-  "description": "Front End Developer Portfolio website https://pozhilov.com",
+  "version": "2.0.0",
+  "description": "Portfolio of Sergey Pozhilov, senior full-stack developer for agencies and studios (React, Next.js, TypeScript, Node, Laravel). https://pozhilov.com",
   "scripts": {
-    "dev": "parcel src/index.pug",
-    "build": "parcel build src/index.pug"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "repository": {
     "type": "git",
-    "url": "git@github.com:pozh/pozhilov.com.git"
+    "url": "git@github.com:pixonte/pozhilov.com.git"
   },
   "keywords": [
     "portfolio",
-    "frontend",
+    "full-stack",
     "developer"
   ],
   "author": "Sergey Pozhilov",
   "license": "ISC",
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "Firefox ESR",
-    "Opera 12.1"
-  ],
   "bugs": {
-    "url": "https://github.com/pozh/pozhilov.com/issues"
+    "url": "https://github.com/pixonte/pozhilov.com/issues"
   },
-  "homepage": "https://github.com/pozh/pozhilov.com#readme",
+  "homepage": "https://github.com/pixonte/pozhilov.com#readme",
   "devDependencies": {
-    "@parcel/transformer-pug": "^2.10.0",
-    "@parcel/transformer-sass": "2.10.0",
-    "parcel": "^2.10.0"
+    "@tailwindcss/vite": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.2"
   },
-  "dependencies": {
-    "bootstrap": "^4.1.3",
-    "jquery": "^3.4.1",
-    "popper.js": "^1.15.0",
-    "stickybits": "^3.7.11",
-    "webfontloader": "^1.6.28"
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }
