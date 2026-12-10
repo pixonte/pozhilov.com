@@ -17,6 +17,10 @@ function setDayTimes() {
     bodyClass = 'morning';
   }
 
+  // Preview a given background: ?time=morning|noon|evening|night
+  var forced = new URLSearchParams(location.search).get('time');
+  if (['morning', 'noon', 'evening', 'night'].indexOf(forced) !== -1) bodyClass = forced;
+
   if (bodyClass) document.body.classList.add(bodyClass);
 }
 

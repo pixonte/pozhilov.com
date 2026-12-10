@@ -188,8 +188,8 @@
     background: #fff url(../images/bg-noon.jpg) no-repeat bottom center;
     background-size: cover;
     .morning & { background: #f7f6f2 url(../images/bg-morning2.jpg) no-repeat bottom center; }
-    .evening & { background: #342d28 url(../images/bg-evening.jpg) no-repeat bottom center; }
-    .night & { background: #342d28 url(../images/bg-night.jpg) no-repeat bottom center; }
+    .evening & { background: #1b1a19 url(../images/bg-evening.jpg) no-repeat bottom center; }
+    .night & { background: #131718 url(../images/bg-night.jpg) no-repeat bottom center; }
   }
   .hero__wrapper { position: relative; text-align: center; }
   .hero__name {
